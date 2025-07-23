@@ -1,58 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323:wght@400&family=Orbitron:wght@400;700;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Cassette-Futurism Design System - All colors MUST be HSL */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Core Cassette-Futurism Palette */
+    --nexus-black: 0 0% 0%;
+    --phosphor-green: 120 100% 50%;
+    --accent-red: 0 100% 50%;
+    --cyan-grid: 180 100% 50%;
+    --amber-glow: 45 100% 50%;
+    --purple-deep: 270 100% 20%;
+    
+    /* System Colors */
+    --background: 0 0% 0%;
+    --foreground: 120 100% 50%;
+    --card: 0 0% 5%;
+    --card-foreground: 120 100% 50%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 120 100% 50%;
+    --primary: 120 100% 50%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 100% 50%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 120 100% 70%;
+    --accent: 180 100% 50%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 0 0% 0%;
+    --border: 180 100% 50%;
+    --input: 0 0% 10%;
+    --ring: 120 100% 50%;
+    --radius: 0.25rem;
+    
+    /* CRT Effects */
+    --crt-glow: 120 100% 50%;
+    --scanline-opacity: 0.5;
+    --grid-opacity: 0.1;
+    
+    /* Gradients */
+    --gradient-nexus: linear-gradient(135deg, hsl(var(--nexus-black)), hsl(var(--purple-deep)));
+    --gradient-orb: radial-gradient(circle, hsl(var(--phosphor-green) / 0.8), hsl(var(--cyan-grid) / 0.3));
+    --glow-primary: 0 0 20px hsl(var(--phosphor-green) / 0.8);
+    --glow-secondary: 0 0 20px hsl(var(--accent-red) / 0.8);
+    --glow-accent: 0 0 20px hsl(var(--cyan-grid) / 0.8);
   }
 
   .dark {
@@ -94,12 +90,91 @@ All colors MUST be HSL.
   }
 }
 
+}
+
 @layer base {
   * {
     @apply border-border;
+    box-sizing: border-box;
   }
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'VT323', monospace;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: hsl(var(--nexus-black));
+  }
+
+  h1, h2, h3 {
+    font-family: 'VT323', monospace;
+    font-weight: 400;
+    color: hsl(var(--phosphor-green));
+    text-shadow: var(--glow-primary);
+  }
+
+  /* CRT Effects */
+  .crt-screen {
+    position: relative;
+    background: hsl(var(--nexus-black));
+  }
+
+  .crt-screen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(var(--phosphor-green) / var(--scanline-opacity)) 2px,
+      hsl(var(--phosphor-green) / var(--scanline-opacity)) 4px
+    );
+    pointer-events: none;
+    z-index: 1000;
+  }
+
+  .crt-screen::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+      circle,
+      transparent 0%,
+      hsl(var(--nexus-black) / 0.8) 100%
+    );
+    pointer-events: none;
+    z-index: 1001;
+  }
+
+  /* Neon Glow Effects */
+  .neon-glow {
+    box-shadow: var(--glow-primary);
+    border: 1px solid hsl(var(--phosphor-green));
+  }
+
+  .neon-glow-red {
+    box-shadow: var(--glow-secondary);
+    border: 1px solid hsl(var(--accent-red));
+  }
+
+  .neon-glow-cyan {
+    box-shadow: var(--glow-accent);
+    border: 1px solid hsl(var(--cyan-grid));
+  }
+
+  /* Grid Overlay */
+  .grid-overlay {
+    background-image: 
+      linear-gradient(hsl(var(--cyan-grid) / var(--grid-opacity)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--cyan-grid) / var(--grid-opacity)) 1px, transparent 1px);
+    background-size: 20px 20px;
   }
 }

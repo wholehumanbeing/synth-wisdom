@@ -1,11 +1,23 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import React from 'react';
+import { Scene } from '../components/Scene';
+import { InfoPanel } from '../components/UI/InfoPanel';
 
 const Index = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <div className="h-screen w-full relative overflow-hidden crt-screen grid-overlay">
+      {/* Main 3D Scene */}
+      <Scene />
+      
+      {/* UI Overlay */}
+      <InfoPanel />
+      
+      {/* Bottom Status Bar */}
+      <div className="absolute bottom-4 right-4 z-10">
+        <div className="bg-card/80 backdrop-blur-sm border border-border rounded px-3 py-1 neon-glow">
+          <span className="text-xs text-primary font-mono">
+            NEXUS v1.0 // CASSETTE-FUTURISM MODE
+          </span>
+        </div>
       </div>
     </div>
   );
