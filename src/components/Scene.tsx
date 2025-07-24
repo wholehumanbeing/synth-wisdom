@@ -79,6 +79,8 @@ const LayerVisibility: React.FC = () => {
 };
 
 export const Scene: React.FC = () => {
+  const { userState } = usePhilosophyStore();
+  
   return (
     <Canvas
       camera={{ 
@@ -89,10 +91,23 @@ export const Scene: React.FC = () => {
       }}
       style={{ background: '#000000' }}
     >
-      {/* Ambient lighting for basic visibility */}
-      <ambientLight intensity={0.3} />
-      <pointLight position={[10, 10, 10]} intensity={0.5} color="#00FF00" />
-      <pointLight position={[-10, -10, -10]} intensity={0.3} color="#FF0000" />
+      {/* Dynamic lighting system */}
+      <ambientLight intensity={0.2} />
+      <pointLight 
+        position={[10, 10, 10]} 
+        intensity={0.4 + (userState.endorsedPhilosophers.length * 0.1)} 
+        color="#00FF00" 
+      />
+      <pointLight 
+        position={[-10, -10, -10]} 
+        intensity={0.3} 
+        color="#FF0000" 
+      />
+      <pointLight 
+        position={[0, 15, 0]} 
+        intensity={0.2} 
+        color="#4A90E2" 
+      />
 
       {/* Background stars for space atmosphere */}
       <Stars 
@@ -113,11 +128,37 @@ export const Scene: React.FC = () => {
         <LayerVisibility />
       </Suspense>
 
-      {/* Additional atmospheric effects */}
-      <fog attach="fog" args={['#000000', 15, 25]} />
+      {/* Enhanced atmospheric effects */}
+      <fog attach="fog" args={['#000011', 12, 30]} />
 
-      {/* Grid reference lines */}
-      <gridHelper args={[10, 10, '#00FFFF', '#003333']} />
+      {/* Dynamic grid that responds to user activity */}
+      <gridHelper 
+        args={[
+          15, 
+          15, 
+          userState.endorsedPhilosophers.length > 0 ? '#00FFAA' : '#00FFFF', 
+          '#002222'
+        ]} 
+      />
+      
+      {/* Floating ambient particles */}
+      {Array.from({ length: 20 }, (_, i) => (
+        <mesh 
+          key={i}
+          position={[
+            (Math.random() - 0.5) * 20,
+            Math.random() * 10 - 5,
+            (Math.random() - 0.5) * 20
+          ]}
+        >
+          <sphereGeometry args={[0.01, 4, 4]} />
+          <meshBasicMaterial 
+            color="#44AAFF"
+            transparent
+            opacity={0.3}
+          />
+        </mesh>
+      ))}
     </Canvas>
   );
 };

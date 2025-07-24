@@ -38,11 +38,20 @@ export const ResonanceChamber: React.FC = () => {
     return particles;
   }, [userState.endorsedPhilosophers]);
 
-  // Animation
+  // Enhanced animation with philosophical resonance effects
   useFrame((state) => {
     if (groupRef.current) {
-      groupRef.current.rotation.y += 0.002;
-      groupRef.current.rotation.x = Math.sin(state.clock.getElapsedTime() * 0.3) * 0.1;
+      const time = state.clock.getElapsedTime();
+      const conflictIntensity = tensions.filter(t => t.type === 'conflict').length / tensions.length;
+      
+      groupRef.current.rotation.y += 0.002 + (conflictIntensity * 0.001);
+      groupRef.current.rotation.x = Math.sin(time * 0.3) * 0.1;
+      
+      // Chaotic movement for high conflict states
+      if (conflictIntensity > 0.5) {
+        groupRef.current.position.x = Math.sin(time * 1.2) * 0.1;
+        groupRef.current.position.z = Math.cos(time * 1.5) * 0.1;
+      }
     }
   });
 

@@ -84,14 +84,21 @@ export const PersonalOrb: React.FC = () => {
     });
   }, [domainDistribution]);
 
-  // Rotation animation - faster when more philosophers are endorsed
+  // Enhanced animation with dynamic effects
   useFrame((state) => {
     if (groupRef.current) {
-      const speed = Math.max(0.005, userState.endorsedPhilosophers.length * 0.002);
-      groupRef.current.rotation.y += speed;
+      const time = state.clock.getElapsedTime();
+      const speed = 0.5 + (userState.endorsedPhilosophers.length * 0.1);
       
-      // Gentle vertical bobbing
-      groupRef.current.position.y = Math.sin(state.clock.getElapsedTime() * 0.8) * 0.1;
+      groupRef.current.rotation.y += 0.01 * speed;
+      groupRef.current.rotation.x = Math.sin(time * 0.3) * 0.1;
+      
+      // Dynamic bobbing and pulsing
+      groupRef.current.position.y = 4 + Math.sin(time * 0.8) * 0.2;
+      
+      // Pulse effect based on philosophical complexity
+      const pulse = 1 + Math.sin(time * 2) * 0.05 * (userState.endorsedPhilosophers.length / 10);
+      groupRef.current.scale.setScalar(pulse);
     }
   });
 

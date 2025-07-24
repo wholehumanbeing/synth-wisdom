@@ -3,6 +3,7 @@ import { Scene } from '../components/Scene';
 import { InfoPanel } from '../components/UI/InfoPanel';
 import { QuizPanel } from '../components/UI/QuizPanel';
 import { LayerControls } from '../components/UI/LayerControls';
+import { ProgressIndicator } from '../components/UI/ProgressIndicator';
 
 const Index = () => {
   return (
@@ -14,6 +15,7 @@ const Index = () => {
       <InfoPanel />
       <QuizPanel />
       <LayerControls />
+      <ProgressIndicator />
       
       {/* Bottom Status Bar */}
       <div className="absolute bottom-4 right-4 z-10">

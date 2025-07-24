@@ -45,11 +45,19 @@ export const HistoricalOrb: React.FC = () => {
     });
   }, [filterDomain]);
 
-  // Gentle rotation animation
+  // Enhanced rotation animation with user interaction response
   useFrame((state) => {
     if (groupRef.current) {
-      groupRef.current.rotation.y += 0.001;
-      groupRef.current.rotation.x = Math.sin(state.clock.getElapsedTime() * 0.1) * 0.05;
+      const time = state.clock.getElapsedTime();
+      const endorsedCount = userState.endorsedPhilosophers.length;
+      const rotationSpeed = 0.001 + (endorsedCount * 0.0005);
+      
+      groupRef.current.rotation.y += rotationSpeed;
+      groupRef.current.rotation.x = Math.sin(time * 0.1) * 0.05;
+      
+      // Add subtle breathing effect based on philosophical activity
+      const breathe = 1 + Math.sin(time * 0.5) * 0.02;
+      groupRef.current.scale.setScalar(breathe);
     }
   });
 
@@ -88,7 +96,7 @@ export const HistoricalOrb: React.FC = () => {
         );
       })}
 
-      {/* Connection lines between endorsed philosophers */}
+      {/* Enhanced connection lines with particle trails */}
       {userState.endorsedPhilosophers.length > 1 && (
         <group>
           {userState.endorsedPhilosophers.map((id1, i) => 
@@ -102,21 +110,43 @@ export const HistoricalOrb: React.FC = () => {
               const pos2 = getCartesianPosition(phil2.coords);
               
               return (
-                <line key={`${id1}-${id2}`}>
-                  <bufferGeometry>
-                    <bufferAttribute
-                      attach="attributes-position"
-                      count={2}
-                      array={new Float32Array([...pos1, ...pos2])}
-                      itemSize={3}
+                <group key={`${id1}-${id2}`}>
+                  {/* Main connection line */}
+                  <line>
+                    <bufferGeometry>
+                      <bufferAttribute
+                        attach="attributes-position"
+                        count={2}
+                        array={new Float32Array([...pos1, ...pos2])}
+                        itemSize={3}
+                      />
+                    </bufferGeometry>
+                    <lineBasicMaterial 
+                      color={phil1.domain === phil2.domain ? "#00FF88" : "#FF8800"}
+                      transparent
+                      opacity={0.6}
                     />
-                  </bufferGeometry>
-                  <lineBasicMaterial 
-                    color="#00FF00"
-                    transparent
-                    opacity={0.4}
-                  />
-                </line>
+                  </line>
+                  
+                  {/* Particle trail effect */}
+                  {Array.from({ length: 3 }, (_, index) => {
+                    const t = (index + 1) / 4;
+                    const x = pos1[0] + (pos2[0] - pos1[0]) * t;
+                    const y = pos1[1] + (pos2[1] - pos1[1]) * t;
+                    const z = pos1[2] + (pos2[2] - pos1[2]) * t;
+                    
+                    return (
+                      <mesh key={index} position={[x, y, z]}>
+                        <sphereGeometry args={[0.02, 4, 4]} />
+                        <meshBasicMaterial 
+                          color="#00FFFF"
+                          transparent
+                          opacity={0.8 - index * 0.2}
+                        />
+                      </mesh>
+                    );
+                  })}
+                </group>
               );
             })
           )}
