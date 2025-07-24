@@ -1,6 +1,7 @@
 import React from 'react';
 import { Scene } from '../components/Scene';
 import { InfoPanel } from '../components/UI/InfoPanel';
+import { QuizPanel } from '../components/UI/QuizPanel';
 
 const Index = () => {
   return (
@@ -10,6 +11,7 @@ const Index = () => {
       
       {/* UI Overlay */}
       <InfoPanel />
+      <QuizPanel />
       
       {/* Bottom Status Bar */}
       <div className="absolute bottom-4 right-4 z-10">
