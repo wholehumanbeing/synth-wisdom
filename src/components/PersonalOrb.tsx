@@ -69,7 +69,6 @@ export const PersonalOrb: React.FC = () => {
               color={color}
               transparent
               opacity={0.8}
-              toneMapped={false}
             />
           </Cylinder>
           
@@ -83,7 +82,6 @@ export const PersonalOrb: React.FC = () => {
               wireframe
               transparent
               opacity={0.4}
-              toneMapped={false}
             />
           </Cylinder>
         </group>
@@ -112,7 +110,6 @@ export const PersonalOrb: React.FC = () => {
             wireframe
             transparent
             opacity={0.3}
-            toneMapped={false}
           />
         </Sphere>
       </group>
@@ -127,7 +124,6 @@ export const PersonalOrb: React.FC = () => {
           color="#00FF00"
           transparent
           opacity={0.3}
-          toneMapped={false}
         />
       </Sphere>
 
@@ -138,7 +134,6 @@ export const PersonalOrb: React.FC = () => {
           wireframe
           transparent
           opacity={0.2}
-          toneMapped={false}
         />
       </Sphere>
 
@@ -159,7 +154,6 @@ export const PersonalOrb: React.FC = () => {
               wireframe
               transparent
               opacity={weight * 0.2}
-              toneMapped={false}
             />
           </Sphere>
         );

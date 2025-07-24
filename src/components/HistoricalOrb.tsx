@@ -39,7 +39,6 @@ export const HistoricalOrb: React.FC = () => {
             color={color}
             transparent
             opacity={isActive ? 0.6 : 0.2}
-            toneMapped={false}
           />
         </Ring>
       );
@@ -63,7 +62,6 @@ export const HistoricalOrb: React.FC = () => {
           wireframe
           transparent
           opacity={0.3}
-          toneMapped={false}
         />
       </Sphere>
 
@@ -116,7 +114,6 @@ export const HistoricalOrb: React.FC = () => {
                     color="#00FF00"
                     transparent
                     opacity={0.4}
-                    toneMapped={false}
                   />
                 </line>
               );

@@ -63,7 +63,6 @@ export const PhilosopherNode: React.FC<PhilosopherNodeProps> = ({
           color={nodeColor} 
           transparent 
           opacity={opacity}
-          toneMapped={false}
         />
       </Sphere>
 
@@ -74,7 +73,6 @@ export const PhilosopherNode: React.FC<PhilosopherNodeProps> = ({
           wireframe
           transparent
           opacity={0.6}
-          toneMapped={false}
         />
       </Sphere>
 
@@ -100,7 +98,6 @@ export const PhilosopherNode: React.FC<PhilosopherNodeProps> = ({
             wireframe
             transparent
             opacity={0.3}
-            toneMapped={false}
           />
         </Sphere>
       )}
