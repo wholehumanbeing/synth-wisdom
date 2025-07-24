@@ -38,10 +38,10 @@
     --ring: 120 100% 50%;
     --radius: 0.25rem;
     
-    /* CRT Effects */
+    /* CRT Effects - Reduced opacity for readability */
     --crt-glow: 120 100% 50%;
-    --scanline-opacity: 0.5;
-    --grid-opacity: 0.1;
+    --scanline-opacity: 0.05;
+    --grid-opacity: 0.03;
     
     /* Gradients */
     --gradient-nexus: linear-gradient(135deg, hsl(var(--nexus-black)), hsl(var(--purple-deep)));
@@ -128,12 +128,12 @@
     background: repeating-linear-gradient(
       0deg,
       transparent,
-      transparent 2px,
-      hsl(var(--phosphor-green) / var(--scanline-opacity)) 2px,
+      transparent 3px,
+      hsl(var(--phosphor-green) / var(--scanline-opacity)) 3px,
       hsl(var(--phosphor-green) / var(--scanline-opacity)) 4px
     );
     pointer-events: none;
-    z-index: 1000;
+    z-index: 10;
   }
 
   .crt-screen::after {
@@ -146,10 +146,10 @@
     background: radial-gradient(
       circle,
       transparent 0%,
-      hsl(var(--nexus-black) / 0.8) 100%
+      hsl(var(--nexus-black) / 0.1) 100%
     );
     pointer-events: none;
-    z-index: 1001;
+    z-index: 11;
   }
 
   /* Neon Glow Effects */

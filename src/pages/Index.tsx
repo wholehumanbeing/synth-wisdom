@@ -18,7 +18,7 @@ const Index = () => {
       <ProgressIndicator />
       
       {/* Bottom Status Bar */}
-      <div className="absolute bottom-4 right-4 z-10">
+      <div className="absolute bottom-4 right-4 z-50">
         <div className="bg-card/80 backdrop-blur-sm border border-border rounded px-3 py-1 neon-glow">
           <span className="text-xs text-primary font-mono">
             NEXUS v1.0 // CASSETTE-FUTURISM MODE
