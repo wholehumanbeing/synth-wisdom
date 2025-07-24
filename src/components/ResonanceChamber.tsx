@@ -1,5 +1,5 @@
 import React, { useRef, useMemo } from 'react';
-import { Points, Sphere } from '@react-three/drei';
+import { Sphere } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { Group, BufferGeometry, BufferAttribute, Points as ThreePoints } from 'three';
 import { usePhilosophyStore } from '../store/philosophyStore';
@@ -130,7 +130,7 @@ export const ResonanceChamber: React.FC = () => {
       </Sphere>
 
       {/* Particle system */}
-      <Points ref={particlesRef} geometry={particleSystem}>
+      <points ref={particlesRef} geometry={particleSystem}>
         <pointsMaterial
           size={0.05}
           vertexColors
@@ -139,7 +139,7 @@ export const ResonanceChamber: React.FC = () => {
           sizeAttenuation={true}
           toneMapped={false}
         />
-      </Points>
+      </points>
 
       {/* Energy rings indicating activity level */}
       {userState.endorsedPhilosophers.length > 0 && (
