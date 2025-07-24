@@ -1,9 +1,11 @@
-import React, { Suspense } from 'react';
-import { Canvas } from '@react-three/fiber';
+import React, { Suspense, useRef, useEffect } from 'react';
+import { Canvas, useThree } from '@react-three/fiber';
 import { OrbitControls, Stars } from '@react-three/drei';
+import { Vector3 } from 'three';
 import { HistoricalOrb } from './HistoricalOrb';
 import { PersonalOrb } from './PersonalOrb';
 import { ResonanceChamber } from './ResonanceChamber';
+import { usePhilosophyStore } from '../store/philosophyStore';
 
 const LoadingFallback: React.FC = () => (
   <mesh>
@@ -11,6 +13,70 @@ const LoadingFallback: React.FC = () => (
     <meshBasicMaterial color="#00FF00" wireframe />
   </mesh>
 );
+
+const CameraController: React.FC = () => {
+  const { camera } = useThree();
+  const { activeLayer } = usePhilosophyStore();
+  const controlsRef = useRef<any>(null);
+
+  useEffect(() => {
+    if (!controlsRef.current) return;
+
+    const targetPositions = {
+      historical: new Vector3(8, 2, 8),
+      personal: new Vector3(4, 6, 4),
+      resonance: new Vector3(6, -2, 6)
+    };
+
+    const targetPosition = targetPositions[activeLayer];
+    
+    // Smooth camera transition
+    const startPosition = camera.position.clone();
+    const startTime = Date.now();
+    const duration = 1500;
+
+    const animate = () => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const easeProgress = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+
+      camera.position.lerpVectors(startPosition, targetPosition, easeProgress);
+      
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      }
+      
+      controlsRef.current?.update();
+    };
+
+    animate();
+  }, [activeLayer, camera]);
+
+  return (
+    <OrbitControls
+      ref={controlsRef}
+      enablePan={true}
+      enableZoom={true}
+      enableRotate={true}
+      maxDistance={20}
+      minDistance={3}
+      autoRotate={false}
+      autoRotateSpeed={0.5}
+    />
+  );
+};
+
+const LayerVisibility: React.FC = () => {
+  const { activeLayer } = usePhilosophyStore();
+
+  return (
+    <>
+      {(activeLayer === 'historical' || activeLayer === 'personal') && <HistoricalOrb />}
+      {(activeLayer === 'personal' || activeLayer === 'resonance') && <PersonalOrb />}
+      {(activeLayer === 'resonance' || activeLayer === 'historical') && <ResonanceChamber />}
+    </>
+  );
+};
 
 export const Scene: React.FC = () => {
   return (
@@ -39,22 +105,12 @@ export const Scene: React.FC = () => {
         speed={0.5}
       />
 
-      {/* Camera controls */}
-      <OrbitControls
-        enablePan={true}
-        enableZoom={true}
-        enableRotate={true}
-        maxDistance={20}
-        minDistance={3}
-        autoRotate={false}
-        autoRotateSpeed={0.5}
-      />
+      {/* Camera controls with layer transitions */}
+      <CameraController />
 
-      {/* The three main philosophical layers */}
+      {/* The three main philosophical layers with conditional visibility */}
       <Suspense fallback={<LoadingFallback />}>
-        <PersonalOrb />
-        <HistoricalOrb />
-        <ResonanceChamber />
+        <LayerVisibility />
       </Suspense>
 
       {/* Additional atmospheric effects */}
