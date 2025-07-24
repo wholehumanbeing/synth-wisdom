@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Sphere, Text } from '@react-three/drei';
+import { Text } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { Mesh } from 'three';
 import { Philosopher } from '../types/philosophy';
@@ -52,29 +52,30 @@ export const PhilosopherNode: React.FC<PhilosopherNodeProps> = ({
 
   return (
     <group position={position}>
-      <Sphere 
+      <mesh
         ref={meshRef}
-        args={[0.15, 16, 16]}
         onClick={handleClick}
         onPointerOver={() => setHovered(true)}
         onPointerOut={() => setHovered(false)}
       >
+        <sphereGeometry args={[0.15, 16, 16]} />
         <meshBasicMaterial 
           color={nodeColor} 
           transparent 
           opacity={opacity}
         />
-      </Sphere>
+      </mesh>
 
       {/* Wireframe overlay for cyberpunk aesthetic */}
-      <Sphere args={[0.16, 8, 8]}>
+      <mesh>
+        <sphereGeometry args={[0.16, 8, 8]} />
         <meshBasicMaterial 
           color={nodeColor}
           wireframe
           transparent
           opacity={0.6}
         />
-      </Sphere>
+      </mesh>
 
       {/* Name label that appears on hover */}
       {hovered && (
@@ -84,7 +85,6 @@ export const PhilosopherNode: React.FC<PhilosopherNodeProps> = ({
           color="#00FF00"
           anchorX="center"
           anchorY="middle"
-          font="/fonts/VT323-Regular.ttf"
         >
           {philosopher.name}
         </Text>
@@ -92,14 +92,15 @@ export const PhilosopherNode: React.FC<PhilosopherNodeProps> = ({
 
       {/* Endorsed indicator */}
       {isEndorsed && (
-        <Sphere args={[0.2, 16, 16]}>
+        <mesh>
+          <sphereGeometry args={[0.2, 16, 16]} />
           <meshBasicMaterial 
             color="#00FF00"
             wireframe
             transparent
             opacity={0.3}
           />
-        </Sphere>
+        </mesh>
       )}
     </group>
   );

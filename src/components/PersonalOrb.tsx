@@ -1,5 +1,4 @@
 import React, { useRef, useMemo } from 'react';
-import { Sphere, Cylinder } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { Group } from 'three';
 import { usePhilosophyStore } from '../store/philosophyStore';
@@ -61,29 +60,25 @@ export const PersonalOrb: React.FC = () => {
 
       return weight > 0 ? (
         <group key={domain} position={position}>
-          <Cylinder
-            args={[0.15, 0.1, height, 8]}
-            rotation={[0, currentAngle, 0]}
-          >
+          <mesh rotation={[0, currentAngle, 0]}>
+            <cylinderGeometry args={[0.15, 0.1, height, 8]} />
             <meshBasicMaterial 
               color={color}
               transparent
               opacity={0.8}
             />
-          </Cylinder>
+          </mesh>
           
           {/* Wireframe overlay */}
-          <Cylinder
-            args={[0.16, 0.11, height + 0.1, 8]}
-            rotation={[0, currentAngle, 0]}
-          >
+          <mesh rotation={[0, currentAngle, 0]}>
+            <cylinderGeometry args={[0.16, 0.11, height + 0.1, 8]} />
             <meshBasicMaterial 
               color={color}
               wireframe
               transparent
               opacity={0.4}
             />
-          </Cylinder>
+          </mesh>
         </group>
       ) : null;
     });
@@ -104,14 +99,15 @@ export const PersonalOrb: React.FC = () => {
   if (userState.endorsedPhilosophers.length === 0) {
     return (
       <group position={[0, 4, 0]}>
-        <Sphere args={[0.3, 16, 16]}>
+        <mesh>
+          <sphereGeometry args={[0.3, 16, 16]} />
           <meshBasicMaterial 
             color="#333333"
             wireframe
             transparent
             opacity={0.3}
           />
-        </Sphere>
+        </mesh>
       </group>
     );
   }
@@ -119,23 +115,25 @@ export const PersonalOrb: React.FC = () => {
   return (
     <group ref={groupRef} position={[0, 4, 0]}>
       {/* Central core sphere */}
-      <Sphere args={[0.5, 16, 16]}>
+      <mesh>
+        <sphereGeometry args={[0.5, 16, 16]} />
         <meshBasicMaterial 
           color="#00FF00"
           transparent
           opacity={0.3}
         />
-      </Sphere>
+      </mesh>
 
       {/* Outer wireframe */}
-      <Sphere args={[1.2, 8, 8]}>
+      <mesh>
+        <sphereGeometry args={[1.2, 8, 8]} />
         <meshBasicMaterial 
           color="#00FF00"
           wireframe
           transparent
           opacity={0.2}
         />
-      </Sphere>
+      </mesh>
 
       {/* Domain slices */}
       {domainSlices}
@@ -145,17 +143,15 @@ export const PersonalOrb: React.FC = () => {
         if (weight < 0.3) return null;
         
         return (
-          <Sphere 
-            key={`pulse-${domain}`}
-            args={[1.5 + weight, 16, 16]}
-          >
+          <mesh key={`pulse-${domain}`}>
+            <sphereGeometry args={[1.5 + weight, 16, 16]} />
             <meshBasicMaterial 
               color={domainColors[domain as PhilosophicalDomain]}
               wireframe
               transparent
               opacity={weight * 0.2}
             />
-          </Sphere>
+          </mesh>
         );
       })}
     </group>

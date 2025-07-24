@@ -1,7 +1,7 @@
 import React, { useRef, useMemo } from 'react';
 import { Sphere, Ring } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
-import { Group, Mesh } from 'three';
+import { Group } from 'three';
 import { PhilosopherNode } from './PhilosopherNode';
 import { philosophers, domainColors } from '../data/philosophers';
 import { usePhilosophyStore } from '../store/philosophyStore';
@@ -30,17 +30,17 @@ export const HistoricalOrb: React.FC = () => {
       const color = domainColors[domain];
       
       return (
-        <Ring
+        <mesh
           key={domain}
-          args={[radius, radius + 0.05, 32]}
           rotation={[Math.PI / 2, 0, 0]}
         >
+          <ringGeometry args={[radius, radius + 0.05, 32]} />
           <meshBasicMaterial 
             color={color}
             transparent
             opacity={isActive ? 0.6 : 0.2}
           />
-        </Ring>
+        </mesh>
       );
     });
   }, [filterDomain]);
@@ -56,14 +56,15 @@ export const HistoricalOrb: React.FC = () => {
   return (
     <group ref={groupRef} position={[0, 0, 0]}>
       {/* Central wireframe sphere */}
-      <Sphere args={[2, 16, 16]}>
+      <mesh>
+        <sphereGeometry args={[2, 16, 16]} />
         <meshBasicMaterial 
           color="#00FFFF"
           wireframe
           transparent
           opacity={0.3}
         />
-      </Sphere>
+      </mesh>
 
       {/* Domain rings */}
       {domainRings}
