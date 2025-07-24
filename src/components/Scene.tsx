@@ -50,21 +50,27 @@ export const Scene: React.FC = () => {
         autoRotateSpeed={0.5}
       />
 
-      {/* The three main layers */}
-      <Suspense fallback={<LoadingFallback />}>
-        <PersonalOrb />
-        <HistoricalOrb />
-        <ResonanceChamber />
-      </Suspense>
+      {/* Simple test spheres instead of complex components */}
+      <mesh position={[0, 0, 0]}>
+        <sphereGeometry args={[1, 32, 32]} />
+        <meshBasicMaterial color="#00FF00" wireframe />
+      </mesh>
+      
+      <mesh position={[0, 4, 0]}>
+        <sphereGeometry args={[0.5, 16, 16]} />
+        <meshBasicMaterial color="#FF0000" />
+      </mesh>
+      
+      <mesh position={[0, -4, 0]}>
+        <sphereGeometry args={[2, 16, 16]} />
+        <meshBasicMaterial color="#00FFFF" wireframe transparent opacity={0.3} />
+      </mesh>
 
       {/* Additional atmospheric effects */}
       <fog attach="fog" args={['#000000', 15, 25]} />
 
       {/* Grid reference lines */}
       <gridHelper args={[10, 10, '#00FFFF', '#003333']} />
-      
-      {/* Axis helpers for development (can be removed) */}
-      {/* <axesHelper args={[5]} /> */}
     </Canvas>
   );
 };
