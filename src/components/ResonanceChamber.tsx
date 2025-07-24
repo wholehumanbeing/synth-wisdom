@@ -1,7 +1,7 @@
-import React, { useRef, useMemo } from 'react';
+import React, { useRef, useMemo, useEffect } from 'react';
 import { Sphere } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
-import { Group, BufferGeometry, BufferAttribute, Points as ThreePoints } from 'three';
+import { Group, BufferGeometry, BufferAttribute, Points as ThreePoints, PointsMaterial } from 'three';
 import { usePhilosophyStore } from '../store/philosophyStore';
 import { philosophers } from '../data/philosophers';
 
@@ -76,6 +76,36 @@ export const ResonanceChamber: React.FC = () => {
     return geometry;
   }, [userState.endorsedPhilosophers]);
 
+  // Create and manage particle system imperatively
+  useEffect(() => {
+    if (groupRef.current && particleSystem) {
+      // Create Points object imperatively
+      const material = new PointsMaterial({
+        size: 0.05,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.8,
+        sizeAttenuation: true,
+        toneMapped: false
+      });
+      
+      const points = new ThreePoints(particleSystem, material);
+      particlesRef.current = points;
+      
+      // Add to group
+      groupRef.current.add(points);
+      
+      // Cleanup function
+      return () => {
+        if (groupRef.current && points) {
+          groupRef.current.remove(points);
+        }
+        material.dispose();
+        particleSystem.dispose();
+      };
+    }
+  }, [particleSystem]);
+
   // Animate particles with swirling motion
   useFrame((state) => {
     if (particlesRef.current && groupRef.current) {
@@ -129,17 +159,7 @@ export const ResonanceChamber: React.FC = () => {
         />
       </Sphere>
 
-      {/* Particle system */}
-      <points ref={particlesRef} geometry={particleSystem}>
-        <pointsMaterial
-          size={0.05}
-          vertexColors
-          transparent
-          opacity={0.8}
-          sizeAttenuation={true}
-          toneMapped={false}
-        />
-      </points>
+      {/* Particle system is now managed imperatively in useEffect */}
 
       {/* Energy rings indicating activity level */}
       {userState.endorsedPhilosophers.length > 0 && (
