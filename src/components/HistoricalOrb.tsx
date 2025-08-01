@@ -22,11 +22,73 @@ export const HistoricalOrb: React.FC = () => {
     ];
   };
 
-  // Create domain slice rings
+  // Create domain radial slices
+  const domainSlices = useMemo(() => {
+    const domains: PhilosophicalDomain[] = ['Logic', 'Ethics', 'Politics', 'Aesthetics', 'Metaphysics'];
+    const sliceAngle = (Math.PI * 2) / domains.length;
+    
+    return domains.map((domain, index) => {
+      const isActive = filterDomain === domain || !filterDomain;
+      const color = domainColors[domain];
+      const startAngle = index * sliceAngle;
+      const endAngle = (index + 1) * sliceAngle;
+      
+      // Create slice geometry
+      const vertices = [];
+      const indices = [];
+      const segments = 32;
+      const radius = 3.5;
+      
+      // Center vertex
+      vertices.push(0, 0, 0);
+      
+      // Outer edge vertices
+      for (let i = 0; i <= segments; i++) {
+        const angle = startAngle + (endAngle - startAngle) * (i / segments);
+        vertices.push(
+          Math.cos(angle) * radius,
+          0,
+          Math.sin(angle) * radius
+        );
+      }
+      
+      // Create triangles
+      for (let i = 0; i < segments; i++) {
+        indices.push(0, i + 1, i + 2);
+      }
+      
+      return (
+        <mesh key={domain}>
+          <bufferGeometry>
+            <bufferAttribute
+              attach="attributes-position"
+              array={new Float32Array(vertices)}
+              count={vertices.length / 3}
+              itemSize={3}
+            />
+            <bufferAttribute
+              attach="index"
+              array={new Uint16Array(indices)}
+              count={indices.length}
+              itemSize={1}
+            />
+          </bufferGeometry>
+          <meshBasicMaterial 
+            color={color}
+            transparent
+            opacity={isActive ? 0.15 : 0.05}
+            side={2} // DoubleSide
+          />
+        </mesh>
+      );
+    });
+  }, [filterDomain]);
+
+  // Create domain slice rings for borders
   const domainRings = useMemo(() => {
     const domains: PhilosophicalDomain[] = ['Logic', 'Ethics', 'Politics', 'Aesthetics', 'Metaphysics'];
     return domains.map((domain, index) => {
-      const radius = 2.5 + index * 0.3;
+      const radius = 2.5 + index * 0.15;
       const isActive = filterDomain === domain || !filterDomain;
       const color = domainColors[domain];
       
@@ -35,11 +97,11 @@ export const HistoricalOrb: React.FC = () => {
           key={domain}
           rotation={[Math.PI / 2, 0, 0]}
         >
-          <ringGeometry args={[radius, radius + 0.05, 32]} />
+          <ringGeometry args={[radius, radius + 0.03, 32]} />
           <meshBasicMaterial 
             color={color}
             transparent
-            opacity={isActive ? 0.6 : 0.2}
+            opacity={isActive ? 0.4 : 0.1}
           />
         </mesh>
       );
@@ -74,6 +136,9 @@ export const HistoricalOrb: React.FC = () => {
           opacity={0.3}
         />
       </mesh>
+
+      {/* Domain slices */}
+      {domainSlices}
 
       {/* Domain rings */}
       {domainRings}
